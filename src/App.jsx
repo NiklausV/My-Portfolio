@@ -32,9 +32,9 @@ const DATA = {
   location: "Clive, Iowa (Des Moines metro)",
   github: "https://github.com/NiklausV",
   linkedin: "https://www.linkedin.com/in/mustafa-hadi-0aa967312/",
-  resumeLink: `${import.meta.env.BASE_URL}Mustafa-Hadi-Resume.pdf?v=20260916`,
-  resumePdf: `${import.meta.env.BASE_URL}Mustafa-Hadi-Resume.pdf?v=20260916`,
-  resumeDocx: `${import.meta.env.BASE_URL}Mustafa-Hadi-Resume.docx?v=20260916`,
+  resumeLink: `${import.meta.env.BASE_URL}Mustafa-Hadi-Resume.pdf?v=20260928`,
+  resumePdf: `${import.meta.env.BASE_URL}Mustafa-Hadi-Resume.pdf?v=20260928`,
+  resumeDocx: `${import.meta.env.BASE_URL}Mustafa-Hadi-Resume.docx?v=20260928`,
   profileImage: `${import.meta.env.BASE_URL}me_new.png`,
 
   education: {
