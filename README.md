@@ -13,7 +13,7 @@
 
 I'm a software engineer with a **B.S. in Software Engineering (WGU, Dec 2026)** who has shipped two production applications, **Vextora AI Solutions** and **IronOS**, alongside senior developers who reviewed my code, implemented parts of the systems, and ran the infrastructure. I work test-first in Next.js/TypeScript, Supabase/PostgreSQL, Stripe, and n8n, on Vercel, AWS, and Azure.
 
-🏆 **WGU Excellence Award** (Back-End Programming, Nov 2026) · ☁️ **AWS Certified Cloud Practitioner** (Dec 2026) · 🛠 **ITIL 4 Foundation** (Dec 2026)
+🏆 **WGU Excellence Award** (Back-End Programming, Nov 2026) · ☁️ **AWS Certified Cloud Practitioner** (2026) · 🛠 **ITIL 4 Foundation** (2026)
 
 **🎯 Looking for an entry-level or internship software engineering role** where I can ship production code and learn from experienced engineers.
 
@@ -21,7 +21,7 @@ I'm a software engineer with a **B.S. in Software Engineering (WGU, Dec 2026)** 
 
 ## 🚀 Software Engineer & Founder — Vextora AI Solutions (Clive, IA · Apr 2026 – Present)
 
-AI web presence and lead-generation platform for local service businesses (400+ commits, 116/116 tests passing), built alongside senior developers who reviewed my code, implemented parts of the system, and ran the infrastructure. Live: [vextora-ai-solutions.vercel.app](https://vextora-ai-solutions.vercel.app)
+AI web presence and lead-generation platform for local service businesses (400+ commits, 116/116 tests passing), built alongside senior developers who reviewed my code, implemented parts of the system, and ran the infrastructure. Live: [vextora-ai-solutions.vercel.app](https://vextora-ai-solutions.vercel.app) · [PalmTree Landscape](https://palmtree-landscape.vercel.app) (client site) · [Next Level Research](https://next-level-research-preview.vercel.app) (peptide store)
 
 - Shipped a client website and admin content management system (CMS) in Next.js, TypeScript, and Supabase PostgreSQL with Row-Level Security; delivered Jun 2026 to an owner who now self-serves content.
 - Built a Python ingestion pipeline loading 7,000+ business records into PostgreSQL (5,714 in one batch) with deduplication precedence (place ID, phone, domain) and pagination past a 1,000-row API cap.
@@ -55,7 +55,7 @@ SaaS platform for powerlifting coaches (1,000+ commits), built alongside senior 
 |---|---|
 | **B.S. Software Engineering** — Western Governors University | **Dec 2026** |
 | 🏆 **WGU Excellence Award** — Back-End Programming (exemplary work on a Spring Boot back end) | Nov 2026 |
-| AWS Certified Cloud Practitioner · ITIL 4 Foundation (PeopleCert) | Dec 2026 |
+| AWS Certified Cloud Practitioner · ITIL 4 Foundation (PeopleCert) | 2026 |
 | CIW JavaScript Specialist · CIW User Interface Designer · CIW Advanced HTML5 & CSS3 Specialist | 2026 |
 | WGU Certified Front-End Developer · WGU Certified Back-End Developer | 2026 |
 | Harvard CS50x · CS50P · CS50 SQL | 2024 |

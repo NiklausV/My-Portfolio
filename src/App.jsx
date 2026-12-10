@@ -52,7 +52,7 @@ const DATA = {
     {
       name: "WGU Excellence Award",
       issuer: "Western Governors University",
-      date: "Nov 2026",
+      date: "2026",
       detail: "Selected by WGU evaluators for exemplary work in Back-End Programming: a Spring Boot REST back end for a vacation-booking app, with JPA entities and Spring Data REST endpoints for customers, vacations, excursions, and carts, plus a checkout service that saves each order and returns a tracking number.",
       tags: ["Java","Spring Boot","Spring Data JPA","Hibernate","MySQL","REST"],
       image: `${import.meta.env.BASE_URL}credentials/wgu-excellence-award.webp`,
@@ -61,7 +61,7 @@ const DATA = {
     {
       name: "AWS Certified Cloud Practitioner",
       issuer: "Amazon Web Services",
-      date: "Dec 2026",
+      date: "2026",
       detail: "Foundational AWS certification covering cloud concepts, core AWS services, security and compliance, and billing and pricing. Valid through Dec 2029; the validation code on the certificate can be checked with AWS.",
       tags: ["AWS","Cloud","Security","IAM"],
       image: `${import.meta.env.BASE_URL}credentials/aws-cloud-practitioner.webp`,
@@ -71,7 +71,7 @@ const DATA = {
     {
       name: "ITIL 4 Foundation",
       issuer: "PeopleCert",
-      date: "Dec 2026",
+      date: "2026",
       detail: "ITIL 4 Foundation in IT Service Management, covering the service value system, guiding principles, and core practices such as incident management, change enablement, and continual improvement.",
       tags: ["ITSM","Incident Management","Change Enablement"],
       image: `${import.meta.env.BASE_URL}credentials/itil-4-foundation.webp`,
@@ -81,12 +81,12 @@ const DATA = {
   ],
 
   certifications: [
-    { name: "AWS Certified Cloud Practitioner", year: "Dec 2026" },
-    { name: "ITIL 4 Foundation", year: "Dec 2026" },
+    { name: "AWS Certified Cloud Practitioner", year: "2026" },
+    { name: "ITIL 4 Foundation", year: "2026" },
     { name: "CIW JavaScript Specialist", year: "2026" },
     { name: "CIW User Interface Designer", year: "2026" },
     { name: "CIW Advanced HTML5 & CSS3 Specialist", year: "2026" },
-    { name: "WGU Certified Front-End Developer", year: "Oct 2026" },
+    { name: "WGU Certified Front-End Developer", year: "2026" },
     { name: "WGU Certified Back-End Developer", year: "2026" },
     { name: "Harvard CS50x: Intro to Computer Science", year: "2024" },
     { name: "Harvard CS50P: Intro to Python", year: "2024" },
@@ -110,6 +110,11 @@ const DATA = {
     period: "Apr 2026 – Present",
     location: "Clive, Iowa",
     site: "https://vextora-ai-solutions.vercel.app",
+    // Sites shown beside the Vextora link in the Founder section.
+    otherSites: [
+      { label: "PalmTree Landscape", note: "client site", url: "https://palmtree-landscape.vercel.app" },
+      { label: "Next Level Research", note: "peptide store", url: "https://next-level-research-preview.vercel.app" }
+    ],
     pitch: "An AI web presence and lead-generation platform for local service businesses, built alongside senior developers who reviewed my code, implemented parts of the system, and ran the infrastructure. Building it taught me more about engineering discipline than anything else I have done.",
     stats: [
       { value: "7,000+", label: "business records ingested" },
@@ -603,14 +608,28 @@ function Founder() {
           <h2 className="text-4xl md:text-5xl font-black mt-4 mb-3">{f.company}</h2>
           <p className="mono text-sm text-red-400 mb-4">{f.title} · {f.period} · {f.location}</p>
           <p className="text-zinc-400 max-w-2xl mx-auto leading-relaxed">{f.pitch}</p>
-          <a
-            href={f.site}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 border border-red-500/40 hover:bg-red-500/10 text-red-400 text-sm font-semibold mono rounded-lg transition-all duration-200"
-          >
-            <ExternalLink size={14} /> vextora-ai-solutions.vercel.app
-          </a>
+          <div className="flex flex-wrap justify-center gap-3 mt-6">
+            <a
+              href={f.site}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-5 py-2.5 border border-red-500/40 hover:bg-red-500/10 text-red-400 text-sm font-semibold mono rounded-lg transition-all duration-200"
+            >
+              <ExternalLink size={14} /> vextora-ai-solutions.vercel.app
+            </a>
+            {f.otherSites.map(s => (
+              <a
+                key={s.url}
+                href={s.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex w-full sm:w-auto flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-4 sm:px-5 py-2.5 border border-[#2e2e2e] hover:border-red-500/40 hover:bg-red-500/10 text-zinc-300 hover:text-red-400 text-sm font-semibold mono rounded-lg transition-all duration-200"
+              >
+                <span className="inline-flex items-center gap-2 whitespace-nowrap"><ExternalLink size={14} /> {s.label}</span>
+                <span className="text-zinc-500 font-normal whitespace-nowrap">· {s.note}</span>
+              </a>
+            ))}
+          </div>
         </FadeIn>
 
         {/* Stats */}

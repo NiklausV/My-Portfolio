@@ -69,6 +69,15 @@ for (const href of resumeHrefs) {
   const ok = r.status() === 200 && href.includes('.pdf') && (await r.body()).length === pdfBytes
   console.log(ok ? 'OK  ' : 'MISS', 'resume link', href.replace(url, ''))
 }
+// Live sites linked beside Vextora in the Founder section must be on the page and reachable.
+for (const site of ['https://vextora-ai-solutions.vercel.app', 'https://palmtree-landscape.vercel.app', 'https://next-level-research-preview.vercel.app']) {
+  const linked = await page.locator(`#founder a[href="${site}"]`).count()
+  const r = await page.request.get(site, { timeout: 20000 }).catch(() => null)
+  console.log(linked && r && r.status() === 200 ? 'OK  ' : 'MISS', 'founder link', site, r ? r.status() : 'no response')
+}
+// Certification dates are year-only.
+const certYears = await page.$$eval('#about li .mono', els => els.map(e => e.textContent.trim()))
+console.log(certYears.length && certYears.every(y => /^\d{4}$/.test(y)) ? 'OK  ' : 'MISS', 'cert dates year-only', certYears.join(','))
 console.log('title:', await page.title())
 console.log('errors:', errors.length ? errors : 'none')
 await browser.close()
