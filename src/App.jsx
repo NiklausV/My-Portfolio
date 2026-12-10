@@ -830,7 +830,7 @@ function TechStack() {
                 }}
               >
                 <img
-                  src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${tech.slug}/${tech.slug}-${tech.variant}.svg`}
+                  src={`https://cdn.jsdelivr.net/npm/devicon@latest/icons/${tech.slug}/${tech.slug}-${tech.variant}.svg`}
                   alt={tech.name}
                   width={40}
                   height={40}
