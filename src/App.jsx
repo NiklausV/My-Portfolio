@@ -3,8 +3,8 @@ import { motion, useInView, AnimatePresence, useScroll, useTransform } from 'mot
 import {
   Mail, Phone, ExternalLink,
   Award, Code2, GraduationCap, Menu, X,
-  ChevronDown, Terminal, Zap, Shield,
-  ArrowUpRight, Circle, Rocket, Cloud, FileText, MapPin
+  ChevronDown, Zap, Shield,
+  ArrowUpRight, Circle, Rocket, Cloud, FileText, MapPin, Users, ZoomIn, BadgeCheck
 } from 'lucide-react'
 import FlowFieldBackground from './components/ui/FlowFieldBackground'
 import './index.css'
@@ -26,151 +26,158 @@ const DATA = {
   name: "Mustafa Hadi",
   role: "Software Engineer",
   roleAlt: "Full-Stack · Cloud · Automation",
-  tagline: "Software engineering student (WGU, B.S. expected Jan 2027) who designed, built, and shipped two production platforms with Next.js, TypeScript, Supabase, and Stripe on Vercel, AWS, and Azure. Seeking a Software Engineering internship in Iowa where I can learn from senior engineers and grow with a team.",
-  email: "Mustafahadi053@gmail.com",
+  tagline: "Software engineer with a B.S. in Software Engineering (WGU, Dec 2026) who has shipped two production applications alongside senior developers, using Next.js, TypeScript, Supabase, and Stripe. Looking for an entry-level or internship software engineering role where I can ship production code and learn from experienced engineers.",
+  email: "mustafahadi053@gmail.com",
   phone: "+1 (515) 444-6495",
   location: "Clive, Iowa (Des Moines metro)",
   github: "https://github.com/NiklausV",
   linkedin: "https://www.linkedin.com/in/mustafa-hadi-0aa967312/",
-  resumeLink: `${import.meta.env.BASE_URL}Mustafa-Hadi-Resume.pdf?v=20260928`,
-  resumePdf: `${import.meta.env.BASE_URL}Mustafa-Hadi-Resume.pdf?v=20260928`,
-  resumeDocx: `${import.meta.env.BASE_URL}Mustafa-Hadi-Resume.docx?v=20260928`,
+  resumeLink: `${import.meta.env.BASE_URL}Mustafa-Hadi-Resume.pdf?v=20261210`,
+  resumePdf: `${import.meta.env.BASE_URL}Mustafa-Hadi-Resume.pdf?v=20261210`,
   profileImage: `${import.meta.env.BASE_URL}me_new.png`,
 
   education: {
     degree: "B.S. Software Engineering",
     school: "Western Governors University",
-    location: "Clive, IA",
-    graduationDate: "Expected Jan 2027",
-    coursework: "Data Structures & Algorithms, Java & Spring Boot, Web Development, Database Management, Software Engineering, Python, UX Design"
+    location: "Online",
+    graduationDate: "Graduated Dec 2026",
+    honors: "WGU Excellence Award: Back-End Programming (Nov 2026)",
+    coursework: "Data Structures & Algorithms, Object-Oriented Programming, Java Frameworks (Spring Boot), Back-End Programming, Web Development, Database Management (SQL), Python & C++, Version Control (Git)"
   },
 
   interests: ["Full-Stack Web","Cloud Architecture","AI Automation","Data Modeling","Developer Tools","UI/UX Design","Team Leadership","Open Source"],
 
+  // Featured on the page with the certificate image (click to view full size).
+  credentials: [
+    {
+      name: "WGU Excellence Award",
+      issuer: "Western Governors University",
+      date: "Nov 2026",
+      detail: "Selected by WGU evaluators for exemplary work in Back-End Programming: a Spring Boot REST back end for a vacation-booking app, with JPA entities and Spring Data REST endpoints for customers, vacations, excursions, and carts, plus a checkout service that saves each order and returns a tracking number.",
+      tags: ["Java","Spring Boot","Spring Data JPA","Hibernate","MySQL","REST"],
+      image: `${import.meta.env.BASE_URL}credentials/wgu-excellence-award.webp`,
+      thumb: `${import.meta.env.BASE_URL}credentials/wgu-excellence-award-thumb.webp`
+    },
+    {
+      name: "AWS Certified Cloud Practitioner",
+      issuer: "Amazon Web Services",
+      date: "Dec 2026",
+      detail: "Foundational AWS certification covering cloud concepts, core AWS services, security and compliance, and billing and pricing. Valid through Dec 2029; the validation code on the certificate can be checked with AWS.",
+      tags: ["AWS","Cloud","Security","IAM"],
+      image: `${import.meta.env.BASE_URL}credentials/aws-cloud-practitioner.webp`,
+      thumb: `${import.meta.env.BASE_URL}credentials/aws-cloud-practitioner-thumb.webp`,
+      verify: "https://aws.amazon.com/verification"
+    },
+    {
+      name: "ITIL 4 Foundation",
+      issuer: "PeopleCert",
+      date: "Dec 2026",
+      detail: "ITIL 4 Foundation in IT Service Management, covering the service value system, guiding principles, and core practices such as incident management, change enablement, and continual improvement.",
+      tags: ["ITSM","Incident Management","Change Enablement"],
+      image: `${import.meta.env.BASE_URL}credentials/itil-4-foundation.webp`,
+      thumb: `${import.meta.env.BASE_URL}credentials/itil-4-foundation-thumb.webp`,
+      portrait: true
+    }
+  ],
+
   certifications: [
-    { name: "Harvard CS50: Intro to Computer Science", year: "2024" },
-    { name: "Harvard CS50: Intro to Python", year: "2024" },
-    { name: "Harvard CS50: Intro to SQL", year: "2024" },
-    { name: "CIW JavaScript Specialist", year: "Expected Jan 2027" },
-    { name: "CIW User Interface Designer", year: "Expected Jan 2027" },
-    { name: "CIW Advanced HTML5 & CSS3 Specialist", year: "Expected Jan 2027" },
-    { name: "AWS Certified Cloud Practitioner", year: "Expected Jan 2027" },
-    { name: "CompTIA Project+", year: "Expected Jan 2027" },
-    { name: "AXELOS ITIL 4 Foundation", year: "Expected Jan 2027" },
-    { name: "WGU Certified Back-End Developer", year: "Expected Jan 2027" },
-    { name: "WGU Certified Front-End Developer", year: "Expected Jan 2027" }
+    { name: "AWS Certified Cloud Practitioner", year: "Dec 2026" },
+    { name: "ITIL 4 Foundation", year: "Dec 2026" },
+    { name: "CIW JavaScript Specialist", year: "2026" },
+    { name: "CIW User Interface Designer", year: "2026" },
+    { name: "CIW Advanced HTML5 & CSS3 Specialist", year: "2026" },
+    { name: "WGU Certified Front-End Developer", year: "Oct 2026" },
+    { name: "WGU Certified Back-End Developer", year: "2026" },
+    { name: "Harvard CS50x: Intro to Computer Science", year: "2024" },
+    { name: "Harvard CS50P: Intro to Python", year: "2024" },
+    { name: "Harvard CS50 SQL: Intro to Databases", year: "2024" }
   ],
 
   awards: [
-    { name: "First paying client closed & delivered — Vextora AI Solutions", year: "Jun 2026" },
-    { name: "Shipped IronOS payments & provisioning to production (1,600+ tests)", year: "Jun 2026" },
-    { name: "Capstone Project Selected for Department Showcase", year: "2023" },
-    { name: "Built Top-Rated App for Community Use", year: "2024" },
-    { name: "Process Optimization Recognition", year: "2024" },
-    { name: "Excellence in Data Reporting", year: "2024" }
+    { name: "WGU Excellence Award: Back-End Programming, for exemplary work on a Spring Boot back end", year: "Nov 2026" },
+    { name: "First client website + CMS delivered: Vextora AI Solutions", year: "Jun 2026" },
+    { name: "Shipped IronOS self-serve checkout and coach provisioning to production", year: "Jun 2026" }
+  ],
+
+  leadership: [
+    "Owned architecture, delivery, and client communication for 2 shipped products; scoped owner requests into testable features with deadlines.",
+    "Led a 5-person coaching team serving 30+ athletes; coordinated a campaign that grew acquisition 250% (Powerlifting America)."
   ],
 
   founder: {
     company: "Vextora AI Solutions",
     title: "Software Engineer & Founder",
     period: "Apr 2026 – Present",
-    location: "Des Moines, Iowa",
+    location: "Clive, Iowa",
     site: "https://vextora-ai-solutions.vercel.app",
-    pitch: "An AI-powered web presence and lead-generation platform for local service businesses that I designed, built, and shipped end to end: product, data, automation, and client delivery. Building it taught me more about engineering discipline than anything else I have done.",
+    pitch: "An AI web presence and lead-generation platform for local service businesses, built alongside senior developers who reviewed my code, implemented parts of the system, and ran the infrastructure. Building it taught me more about engineering discipline than anything else I have done.",
     stats: [
-      { value: "7,000+", label: "leads modeled in the CRM" },
-      { value: "1st", label: "paying client closed & delivered" },
-      { value: "3", label: "production deployments on Vercel" },
-      { value: "0", label: "TypeScript errors at ship" }
+      { value: "7,000+", label: "business records ingested" },
+      { value: "400+", label: "commits" },
+      { value: "116/116", label: "tests passing" },
+      { value: "1st", label: "client site + CMS delivered" }
     ],
     whatItIs: [
-      "Production client websites and an internal admin CMS: Next.js, TypeScript, Tailwind, Supabase (PostgreSQL, Auth, Row-Level Security), deployed on Vercel with preview and production environments.",
-      "A 7,000+ lead CRM and pipeline: Python scraping with place-id → phone → domain dedupe, lead scoring, a deal board, and an activity timeline on a multi-tenant PostgreSQL schema.",
-      "A sales-rep portal with magic-link authentication, lead assignment, click-to-call logging, clickwrap e-signature, Stripe deposit links, and webhook-verified payment confirmation.",
-      "Automation: n8n workflows (self-hosted in Docker) and Node scripts for research, scoring, and outreach drafting, plus a Resend + Calendly nurture engine on Vercel Cron behind a default-deny send gate.",
-      "Cloud architecture: Vercel and Supabase in production, a standalone Azure design (App Service, Azure Database for PostgreSQL + pgvector, Entra External ID, Blob Storage) for a wellness client, and AWS evaluations."
+      "A client website and admin content management system (CMS) in Next.js, TypeScript, and Supabase PostgreSQL with Row-Level Security, delivered Jun 2026 to an owner who now self-serves content.",
+      "A Python ingestion pipeline that loaded 7,000+ business records into PostgreSQL (5,714 in one batch), with dedupe precedence (place ID → phone → domain) and pagination past a 1,000-row API cap.",
+      "A 5-table PostgreSQL schema with a unique constraint that prevents duplicate assignments, behind a magic-link sales-rep portal with click-to-call logging, clickwrap e-signature, and Stripe webhook-verified payments.",
+      "Automation: n8n workflows (self-hosted in Docker) and Node scripts for research, scoring, and outreach drafting, all behind a default-deny send gate.",
+      "Cloud architecture: a Microsoft Azure design (App Service, Azure Database for PostgreSQL with pgvector, Entra External ID, Blob Storage) for a healthcare-adjacent client, with AWS alternatives evaluated for cost and compliance."
     ],
     whyItMatters: [
-      { title: "Full-stack ownership", text: "I have shipped and supported every layer, from schema migrations and RLS policies to UI, billing, and email." },
+      { title: "Ownership", text: "I owned architecture, delivery, and client communication for 2 shipped products, from schema and RLS policies to UI and billing." },
       { title: "Real requirements", text: "I turn what a business owner says into scoped, testable features and deliver them on a deadline." },
-      { title: "Production discipline", text: "CI/CD, preview environments, secrets handling, key rotation, and webhooks that must never double-fire." },
-      { title: "Data modeling", text: "Multi-tenant PostgreSQL with dedupe precedence and event tables that feed dashboards and reports." },
+      { title: "Production discipline", text: "Test-first work, CI/CD, preview environments, secrets handling, credential rotation, and webhooks that must never double-fire." },
+      { title: "Data modeling", text: "PostgreSQL schemas with unique constraints and dedupe precedence, fed by pipelines that page past API limits." },
       { title: "Automation mindset", text: "If a task repeats, I script it with n8n, cron, or Node/Python, and I add a safety gate." },
-      { title: "Compliance awareness", text: "TCPA / CAN-SPAM checklist, consent records, and clickwrap acceptance logs built into the product." }
+      { title: "Compliance awareness", text: "A 3-tier TCPA and CAN-SPAM checklist (24 verified claims), consent records, and clickwrap acceptance logs built into the product." }
     ],
     lessons: [
-      "Validate before building: I paused new-feature work to run prospect interviews after recognizing I was building ahead of demand.",
-      "Safety by default: after an early outreach misstep, every outbound path now ships disabled behind a default-deny gate and a compliance checklist.",
-      "Test before shipping: 1,628 unit tests on one codebase and 116 on another, with zero TypeScript errors at ship.",
+      "Validate before building: I paused new features to run prospect interviews after seeing signs of building ahead of demand.",
+      "Safety by default: after an early outreach misstep, I added a default-deny send gate, server-side draft validation (HTTP 422), a 3-tier TCPA and CAN-SPAM checklist, and CLI scripts that dry-run by default.",
+      "Test before shipping: 1,628 passing unit tests on one codebase and 116/116 on another, with 0 TypeScript errors at ship.",
       "Communicate early: requirement sessions, demos, and setup calls taught me to turn what an owner says into scoped, testable work.",
-      "Grateful for the chance to build this, and looking to bring that discipline to a team where I can learn from engineers I look up to."
+      "Grateful for the chance to build this, and looking to bring that discipline to a team where I can ship production code and learn from experienced engineers."
     ]
   },
 
   experience: [
     {
       title: "Software Engineer & Founder",
-      company: "Vextora AI Solutions",
+      company: "Vextora AI Solutions · Clive, IA",
       period: "Apr 2026 – Present",
-      description: "AI-powered web presence and lead-generation platform for local service businesses. Designed, built, and shipped the product, data platform, and automation; delivered a client website and CMS in Jun 2026.",
+      description: "AI web presence and lead-generation platform for local service businesses (400+ commits, 116/116 tests passing), built alongside senior developers who reviewed my code, implemented parts of the system, and ran the infrastructure.",
       highlights: [
-        "Shipped production client sites + admin CMS with Next.js, TypeScript, Tailwind, and Supabase on Vercel",
-        "Designed a multi-tenant PostgreSQL schema behind a 7,000+ lead CRM with Python scraping and dedupe",
-        "Built a rep portal: magic-link auth, lead assignment, clickwrap e-sign, Stripe deposits, verified webhooks",
-        "Automated research, scoring, and outreach with n8n (Docker) + Node behind a default-deny send gate",
-        "Architected a standalone Azure stack (App Service, PostgreSQL + pgvector, Entra ID, Blob) for a wellness client"
+        "Shipped a client website and admin content management system (CMS) in Next.js, TypeScript, and Supabase PostgreSQL with Row-Level Security; delivered Jun 2026 to an owner who now self-serves content",
+        "Built a Python ingestion pipeline loading 7,000+ business records into PostgreSQL (5,714 in one batch) with deduplication precedence (place ID, phone, domain) and pagination past a 1,000-row API cap",
+        "Modeled a 5-table PostgreSQL schema with a unique constraint preventing duplicate assignments; shipped a magic-link sales-rep portal with click-to-call logging, clickwrap e-signature, and Stripe webhook-verified payments",
+        "Designed a Microsoft Azure architecture (App Service, Azure Database for PostgreSQL with pgvector, Entra External ID, Blob Storage) for a healthcare-adjacent client and evaluated AWS alternatives for cost and compliance"
       ],
-      skills: ["Next.js","TypeScript","Supabase","PostgreSQL","Stripe","n8n","Vercel","Azure","Python"]
+      skills: ["Next.js","TypeScript","Supabase","PostgreSQL","Python","Stripe","Azure","Vercel","n8n"]
     },
     {
       title: "Lead Software Engineer & Founder",
-      company: "IronOS",
+      company: "IronOS · Remote",
       period: "Apr 2026 – Present",
-      description: "SaaS platform that gives powerlifting coaches an AI content engine, client onboarding, and subscription billing. Built and shipped the codebase, infrastructure, and security practices, working with a business partner focused on outreach.",
+      description: "SaaS platform for powerlifting coaches (1,000+ commits), built alongside senior developers who reviewed my code, implemented parts of the platform, and ran the infrastructure.",
       highlights: [
-        "Built in Next.js / TypeScript with Supabase, Clerk auth, and Stripe subscriptions across 1,000+ commits",
-        "Shipped self-serve checkout, webhook-driven coach provisioning, and automated setup pipelines",
-        "Maintain a 1,600+ test suite with zero TypeScript errors on a production Vercel deployment",
-        "Designed a 12-agent AI operations system with a Next.js + Supabase Realtime monitoring dashboard",
-        "Integrated OpenAI and Anthropic APIs with cost controls; hardened secrets and key rotation"
+        "Shipped self-serve checkout, webhook-driven coach provisioning, and an automated setup pipeline in Next.js, TypeScript, Supabase (PostgreSQL, Realtime), Clerk, and Stripe",
+        "1,628 Vitest unit tests passing with 0 TypeScript errors",
+        "Integrated OpenAI and Anthropic APIs into the AI content engine",
+        "Built a monitoring dashboard (Next.js, Supabase Realtime, 4 views) and an agent-signals coordination bus for a 12-agent AI operations system",
+        "Wrote a 15-rule security policy, rotated credentials, and hardened secrets handling",
+        "Worked with a business partner on outreach and ran 20-minute demos and 60–90 minute setup calls with coaches"
       ],
       skills: ["Next.js","TypeScript","Supabase","Clerk","Stripe","OpenAI API","Anthropic API","Vitest","Vercel"]
-    },
-    {
-      title: "Buying Coordinator",
-      company: "Crunchyroll",
-      period: "Sep 2025 – Present",
-      description: "Managed and optimized operational data across multiple systems to support business performance. Built advanced KPI dashboards, analyzed data from NetSuite and RF-SMART, and collaborated with cross-functional teams.",
-      highlights: [
-        "Standardized product data, reducing discrepancies by 25%",
-        "Built KPI dashboards in Excel, boosting team efficiency by 18%",
-        "Improved order fulfillment accuracy by 12% via NetSuite analysis",
-        "Cut response times by 20% through daily/weekly operational reports",
-        "Improved project completion timelines by 10% via workflow streamlining"
-      ],
-      skills: ["Microsoft Excel","Oracle NetSuite","RF-SMART","OMS TechSys","Data Analysis","Reporting","Process Optimization"]
-    },
-    {
-      title: "Federation Athlete & Coach",
-      company: "Powerlifting America (PA)",
-      period: "Feb 2023 – Present",
-      description: "Led strength coaching for competitive athletes using biomechanics, exercise physiology, and data-driven performance strategies. Managed athlete pipelines and ran marketing campaigns.",
-      highlights: [
-        "Designed individualized programs using progressive overload and periodization",
-        "Managed coaching team of 5+ serving 30+ athletes",
-        "Ran campaigns resulting in 250% increase in athlete acquisition",
-        "Conducted motion analysis using physics-based models",
-        "Educated clients on neuromuscular adaptation and injury prevention"
-      ],
-      skills: ["Biomechanics","Exercise Physiology","Periodization Design","Performance Analytics","Marketing","Team Leadership"]
     }
   ],
 
   skills: {
-    "Languages & Frameworks": ["TypeScript","JavaScript","Python","Java","SQL","C++","HTML/CSS","React","Next.js","Node.js / Express","Flask","Spring Boot","Tailwind CSS","Socket.IO","React Native"],
-    "Cloud & Infrastructure": ["Vercel (serverless, cron, previews)","Supabase (PostgreSQL, Auth, RLS, Realtime)","AWS (EC2, S3, IAM, Lambda)","Azure (App Service, PostgreSQL, Entra ID, Blob)","Docker","Cloudflare DNS","GitHub Actions CI/CD","n8n"],
-    "Data & Tools": ["PostgreSQL","MongoDB","Stripe API","Clerk","REST APIs","Git / GitHub","Playwright","Vitest","Pandas","NLP (TF-IDF, cosine similarity)","Excel (pivot tables)","Power BI (DAX)"],
-    "Practices": ["Data Structures & Algorithms","Test-Driven Development","Code Review","Technical Documentation","Requirements Gathering","Agile Delivery with Real Clients","Security & Compliance (TCPA, CAN-SPAM)"]
+    "Languages": ["TypeScript","JavaScript","Python","Java","SQL","C++","HTML/CSS"],
+    "Frameworks & Libraries": ["React","Next.js","Node.js","Express","Spring Boot","Flask","Tailwind CSS","Socket.IO","React Native","scikit-learn","Pandas"],
+    "Cloud & Infrastructure": ["Vercel (serverless functions, cron, preview deploys)","Supabase (PostgreSQL, Auth, Row-Level Security, Realtime)","AWS (EC2, S3, IAM, Lambda)","Microsoft Azure (App Service, PostgreSQL, Entra ID, Blob Storage)","Docker","Linux","GitHub Actions (CI/CD)","Cloudflare DNS"],
+    "Data, APIs & Tools": ["PostgreSQL","MySQL","MongoDB","REST APIs","Webhooks","Stripe API","Clerk","OpenAI / Anthropic APIs","n8n","Git / GitHub","Vitest","Playwright"],
+    "Engineering Practices": ["Test-driven development","Code review","CI/CD","Documentation","AI-assisted development (Claude Code, parallel agents)","Atomic commits","Preview and production environments","Runbooks","Agile / Scrum","Data structures and algorithms","Object-oriented design"]
   },
 
   projects: [
@@ -178,11 +185,11 @@ const DATA = {
       title: "Vextora AI Solutions Platform",
       featured: true,
       role: "Software Engineer & Founder · Apr 2026 – Present · In production",
-      description: "The agency's production platform: marketing site, client websites, admin CMS, CRM, sales-rep portal, and an automation layer, serving real client businesses, sales reps, and admins.",
+      description: "The agency's production platform: marketing site, client websites, admin CMS, CRM, sales-rep portal, and an automation layer, serving real client businesses, sales reps, and admins. Built alongside senior developers who reviewed my code and ran the infrastructure.",
       techStack: ["Next.js","TypeScript","Tailwind CSS","Supabase","PostgreSQL","Stripe","Resend","Calendly API","n8n","Docker","Vercel","Python","Playwright"],
-      data: ["Supabase PostgreSQL, multi-tenant with RLS","7,000+ lead records with dedupe precedence","Roles: client owners, sales reps, admins","Deals, contracts, commissions, activity events","Stripe live catalog + verified webhooks"],
+      data: ["Supabase PostgreSQL with Row-Level Security","7,000+ business records with dedupe precedence","5-table rep schema with a unique assignment constraint","Roles: client owners, sales reps, admins","Stripe catalog + webhook-verified payments"],
       ai: ["Claude Code agent team: research → score → draft → QA gate","Anthropic Claude + OpenAI APIs","MCP servers: Supabase, Stripe, n8n, Vercel","n8n orchestration, self-hosted in Docker","Multi-model LLM council for decisions","AI voice + video for marketing assets"],
-      features: ["Magic-link rep portal with clickwrap e-sign and webhook-verified deposits","Automated nurture engine: Resend + Calendly webhooks on Vercel Cron","Default-deny outreach gate with a TCPA / CAN-SPAM compliance checklist","Standalone Azure architecture designed for a regulated wellness client"],
+      features: ["Magic-link rep portal with clickwrap e-sign and webhook-verified payments","Automated nurture engine: Resend + Calendly webhooks on Vercel Cron","Default-deny outreach gate with a 3-tier TCPA / CAN-SPAM checklist","Microsoft Azure architecture designed for a healthcare-adjacent client"],
       link: "https://vextora-ai-solutions.vercel.app",
       linkLabel: "View Live Site",
       image: `${import.meta.env.BASE_URL}vextora-site.png`,
@@ -192,11 +199,11 @@ const DATA = {
       title: "IronOS",
       featured: true,
       role: "Lead Software Engineer & Founder · Apr 2026 – Present · In production",
-      description: "SaaS for powerlifting coaches: AI content engine, lead capture, DM scripts, self-serve checkout, and automated coach provisioning, with paying-customer infrastructure and a 12-agent AI operations team.",
+      description: "SaaS for powerlifting coaches: AI content engine, lead capture, DM scripts, self-serve checkout, and automated coach provisioning, with paying-customer infrastructure and a 12-agent AI operations system. Built alongside senior developers who reviewed my code and ran the infrastructure.",
       techStack: ["Next.js","TypeScript","Supabase","PostgreSQL","Clerk","Stripe","OpenAI API","Anthropic API","Vitest","Vercel"],
-      data: ["Supabase PostgreSQL with Realtime","Coaches, clients, setup orders, voice profiles","Agent activity log + agent-signals bus","Clerk auth · Stripe subscriptions + webhooks","1,000+ commits · 1,600+ automated tests"],
-      ai: ["12 Claude Code agents: growth, outreach, content, sales, revenue, churn, research, product, compliance, publishing, onboarding, analytics","Shared domain / schema / security skills","MCP: Supabase + Stripe (read-only)","Next.js + Supabase Realtime monitoring dashboard","Cost-controlled OpenAI / Anthropic content generation"],
-      features: ["Self-serve checkout with webhook-driven coach provisioning","Zero TypeScript errors and a 1,600+ test suite at ship","12-agent ops system coordinated through a Realtime signals bus","Hardened secrets handling and key rotation"],
+      data: ["Supabase PostgreSQL with Realtime","Coaches, clients, setup orders, voice profiles","Agent activity log + agent-signals bus","Clerk auth · Stripe subscriptions + webhooks","1,000+ commits · 1,628 Vitest unit tests"],
+      ai: ["12 Claude Code agents: growth, outreach, content, sales, revenue, churn, research, product, compliance, publishing, onboarding, analytics","Shared domain / schema / security skills","MCP: Supabase + Stripe (read-only)","Next.js + Supabase Realtime monitoring dashboard (4 views)","OpenAI + Anthropic APIs in the content engine"],
+      features: ["Self-serve checkout with webhook-driven coach provisioning","1,628 passing unit tests and 0 TypeScript errors at ship","12-agent ops system coordinated through a Realtime signals bus","15-rule security policy, credential rotation, hardened secrets handling"],
       link: "https://ironos.dev",
       linkLabel: "View Live Site",
       image: `${import.meta.env.BASE_URL}ironos-site.png`,
@@ -205,26 +212,26 @@ const DATA = {
     {
       title: "AI Resume Screening Bot",
       description: "Full-stack ML application that analyzes resumes against job descriptions using NLP, providing candidate evaluation with detailed insights and scoring.",
-      techStack: ["Python","Flask","Scikit-learn","PyPDF2","React","Tailwind CSS"],
-      features: ["PDF & DOCX Support","TF-IDF + cosine similarity scoring","40% fewer false positives vs keyword match","Results in under 5 seconds"],
+      techStack: ["Python","Flask","scikit-learn","PyPDF2","python-docx","React","Tailwind CSS"],
+      features: ["TF-IDF + cosine-similarity matching","Match accuracy up 65%, false positives down 40%","Parses PDF & DOCX in under 5 seconds","CI/CD to Vercel and Heroku"],
       github: "https://github.com/NiklausV/Resume-Screening-Bot",
       image: `${import.meta.env.BASE_URL}resume-bot.png`,
       tag: "ML / NLP"
     },
     {
       title: "Chat Vibe",
-      description: "Feature-rich real-time messaging platform with Socket.IO, JWT authentication, profile customization, and mobile-optimized UI.",
-      techStack: ["React","Next.js","Socket.IO","Express.js","MongoDB","JWT","Nodemailer"],
-      features: ["Instant messaging with typing indicators","JWT auth + bcrypt","Block/unblock & contact lists","Toast & sound notifications","Group & 1-on-1 conversations"],
+      description: "Real-time chat application with Socket.IO, JWT authentication, bcrypt hashing, profile customization, and a mobile-optimized UI.",
+      techStack: ["Next.js","Node.js","Express","Socket.IO","MongoDB","JWT","bcrypt","Nodemailer"],
+      features: ["99.9% message delivery reliability in testing","JWT auth + bcrypt: 80%+ fewer unauthorized access attempts in testing","Typing indicators, group & 1-on-1 conversations","Block/unblock, contact lists, toast & sound notifications"],
       github: "https://github.com/NiklausV/Chat-Vibe",
       image: `${import.meta.env.BASE_URL}chat-vibe.png`,
       tag: "Full Stack"
     },
     {
       title: "MyGit (Version Control System)",
-      description: "Custom Git implementation from scratch with an interactive visual diff viewer. Demonstrates deep understanding of version control internals and SHA-1 content-addressable storage.",
-      techStack: ["Node.js","Express.js","React","Vite","Tailwind CSS","SHA-1","Commander.js"],
-      features: ["Init, add, commit, log, status, diff","GitHub-style side-by-side diff UI","Branch create/switch/manage","Full-featured REST API","Keyboard shortcuts"],
+      description: "Git rebuilt from scratch as a cross-platform CLI with a visual diff viewer, built on SHA-1 content-addressable storage.",
+      techStack: ["Node.js","Express","React (Vite)","Tailwind CSS","Commander.js","Chalk","SHA-1"],
+      features: ["SHA-1 content-addressable storage with 100% file integrity","I/O caching: commits 45% faster","REST API cut fetch latency 55%","Init, add, commit, log, status, diff, branches","GitHub-style side-by-side diff UI"],
       github: "https://github.com/NiklausV/Own-Version-git",
       image: `${import.meta.env.BASE_URL}mygit.png`,
       tag: "Systems"
@@ -421,7 +428,7 @@ function Hero({ scrollTo }) {
             className="inline-flex items-center gap-2 mb-8 px-4 py-2 bg-red-500/5 border border-red-500/20 rounded-full"
           >
             <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-            <span className="mono text-xs text-zinc-400">Open to Software Engineering internships · Iowa · 2026–2027</span>
+            <span className="mono text-xs text-zinc-400">Open to entry-level & internship software engineering roles</span>
           </motion.div>
 
           {/* Main heading */}
@@ -684,6 +691,112 @@ function Founder() {
   )
 }
 
+// ─── Credential gallery ──────────────────────────────────────────────────────
+function CredentialGallery() {
+  const [open, setOpen] = useState(null)
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = e => { if (e.key === 'Escape') setOpen(null) }
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = prevOverflow
+    }
+  }, [open])
+
+  return (
+    <>
+      <div className="grid sm:grid-cols-3 gap-4">
+        {DATA.credentials.map(c => (
+          <div key={c.name} className="flex flex-col bg-[#111111] border border-[#222222] rounded-lg overflow-hidden hover:border-red-500/30 transition-colors duration-300">
+            <button
+              type="button"
+              tabIndex={-1}
+              aria-hidden="true"
+              onClick={() => setOpen(c)}
+              className="group block aspect-[4/3] bg-[#1a1a1a] cursor-zoom-in overflow-hidden"
+            >
+              <img
+                src={c.thumb}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className={`w-full h-full p-3 transition-transform duration-300 group-hover:scale-[1.04] ${c.portrait ? 'object-cover object-top' : 'object-contain'}`}
+              />
+            </button>
+            <div className="p-4 flex flex-col flex-1">
+              <p className="text-sm text-white font-semibold">{c.name}</p>
+              <p className="mono text-xs text-red-400 mt-0.5">{c.issuer} · {c.date}</p>
+              <p className="text-xs text-zinc-500 mt-2 leading-relaxed flex-1">{c.detail}</p>
+              <div className="flex flex-wrap gap-1.5 mt-3">
+                {c.tags.map(tag => (
+                  <span key={tag} className="px-2 py-0.5 bg-[#151515] text-zinc-400 text-[11px] rounded border border-[#2a2a2a] mono">{tag}</span>
+                ))}
+              </div>
+              <div className="flex items-center gap-4 mt-4">
+                <button
+                  type="button"
+                  onClick={() => setOpen(c)}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold mono text-red-400 hover:text-red-300 cursor-pointer"
+                >
+                  <ZoomIn size={13} /> View certificate
+                </button>
+                {c.verify && (
+                  <a
+                    href={c.verify}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-xs mono text-zinc-500 hover:text-red-400"
+                  >
+                    Verify <ArrowUpRight size={12} />
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${open.name} certificate`}
+            className="fixed inset-0 z-[100] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 md:p-10 cursor-zoom-out"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setOpen(null)}
+          >
+            <motion.img
+              src={open.image}
+              alt={`${open.name} certificate issued to Mustafa Hadi by ${open.issuer}, ${open.date}`}
+              className="max-w-full max-h-full object-contain rounded-lg shadow-2xl cursor-default"
+              initial={{ scale: 0.96 }}
+              animate={{ scale: 1 }}
+              exit={{ scale: 0.96 }}
+              onClick={e => e.stopPropagation()}
+            />
+            <button
+              type="button"
+              autoFocus
+              onClick={() => setOpen(null)}
+              aria-label="Close certificate"
+              className="absolute top-4 right-4 p-2 rounded-full bg-[#111111]/90 border border-[#2e2e2e] text-zinc-300 hover:text-red-400 hover:border-red-500/50 cursor-pointer"
+            >
+              <X size={20} />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  )
+}
+
 // ─── About ────────────────────────────────────────────────────────────────────
 function About() {
   return (
@@ -692,7 +805,7 @@ function About() {
         <FadeIn className="text-center mb-16">
           <SectionLabel>About</SectionLabel>
           <h2 className="text-4xl md:text-5xl font-black mt-4 mb-4">Background & Credentials</h2>
-          <p className="text-zinc-500 max-w-xl mx-auto">WGU Software Engineering student (B.S. expected Jan 2027) based in the Des Moines metro, with production experience across web, data, cloud, and automation.</p>
+          <p className="text-zinc-500 max-w-xl mx-auto">Software engineer in the Des Moines metro with a B.S. in Software Engineering from WGU (Dec 2026), a WGU Excellence Award in back-end programming, and production experience across web, data, cloud, and automation.</p>
         </FadeIn>
 
         <div className="grid md:grid-cols-2 gap-6">
@@ -708,6 +821,7 @@ function About() {
               <p className="font-semibold text-white mb-1">{DATA.education.degree}</p>
               <p className="text-zinc-400 text-sm">{DATA.education.school} · {DATA.education.location}</p>
               <p className="mono text-xs text-red-400 mt-1">{DATA.education.graduationDate}</p>
+              <p className="flex items-center gap-1.5 text-xs text-zinc-300 mt-2"><Award size={13} className="text-red-500 shrink-0" />{DATA.education.honors}</p>
               <p className="text-zinc-500 text-xs mt-3 leading-relaxed"><span className="text-zinc-400">Coursework:</span> {DATA.education.coursework}</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {DATA.interests.map(i => (
@@ -741,16 +855,29 @@ function About() {
             </div>
           </FadeIn>
 
-          {/* Awards */}
+          {/* Featured credentials (certificate images) */}
           <FadeIn delay={0.3} className="md:col-span-2">
             <div className="p-6 bg-[#0d0d0d] border border-[#1c1c1c] rounded-xl hover:border-red-500/20 transition-all duration-300">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="p-2 bg-red-500/10 rounded-lg">
+                  <BadgeCheck size={20} className="text-red-500" />
+                </div>
+                <h3 className="font-bold text-lg">Featured Credentials</h3>
+              </div>
+              <CredentialGallery />
+            </div>
+          </FadeIn>
+
+          {/* Awards */}
+          <FadeIn delay={0.35}>
+            <div className="h-full p-6 bg-[#0d0d0d] border border-[#1c1c1c] rounded-xl hover:border-red-500/20 transition-all duration-300">
               <div className="flex items-center gap-3 mb-4">
                 <div className="p-2 bg-red-500/10 rounded-lg">
                   <Award size={20} className="text-red-500" />
                 </div>
                 <h3 className="font-bold text-lg">Awards & Recognition</h3>
               </div>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div className="space-y-3">
                 {DATA.awards.map(a => (
                   <div key={a.name} className="flex items-start gap-2 p-3 bg-[#111111] rounded-lg border border-[#222222]">
                     <Zap size={14} className="text-red-500 mt-0.5 shrink-0" />
@@ -758,6 +885,26 @@ function About() {
                       <p className="text-sm text-zinc-200 font-medium">{a.name}</p>
                       <p className="mono text-xs text-zinc-600">{a.year}</p>
                     </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </FadeIn>
+
+          {/* Leadership */}
+          <FadeIn delay={0.4}>
+            <div className="h-full p-6 bg-[#0d0d0d] border border-[#1c1c1c] rounded-xl hover:border-red-500/20 transition-all duration-300">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2 bg-red-500/10 rounded-lg">
+                  <Users size={20} className="text-red-500" />
+                </div>
+                <h3 className="font-bold text-lg">Leadership & Ownership</h3>
+              </div>
+              <div className="space-y-3">
+                {DATA.leadership.map(l => (
+                  <div key={l} className="flex items-start gap-2 p-3 bg-[#111111] rounded-lg border border-[#222222]">
+                    <span className="text-red-500 mt-0.5 shrink-0">▹</span>
+                    <p className="text-sm text-zinc-300 leading-relaxed">{l}</p>
                   </div>
                 ))}
               </div>
@@ -779,7 +926,7 @@ const TECH_ICONS = [
   { name: 'React',       slug: 'react',               variant: 'original', color: '#61DAFB', bg: 'rgba(97,218,251,0.1)'  },
   { name: 'Node.js',     slug: 'nodejs',              variant: 'original', color: '#5FA04E', bg: 'rgba(95,160,78,0.1)'   },
   { name: 'C++',         slug: 'cplusplus',           variant: 'original', color: '#00599C', bg: 'rgba(0,89,156,0.1)'    },
-  { name: 'Django',      slug: 'django',              variant: 'plain',    color: '#44B78B', bg: 'rgba(68,183,139,0.1)'  },
+  { name: 'MySQL',       slug: 'mysql',               variant: 'original', color: '#4479A1', bg: 'rgba(68,121,161,0.12)' },
   { name: 'Tailwind',    slug: 'tailwindcss',         variant: 'original', color: '#06B6D4', bg: 'rgba(6,182,212,0.1)'   },
   { name: 'Spring Boot', slug: 'spring',              variant: 'original', color: '#6DB33F', bg: 'rgba(109,179,63,0.1)'  },
   { name: 'PostgreSQL',  slug: 'postgresql',          variant: 'original', color: '#4169E1', bg: 'rgba(65,105,225,0.1)'  },
@@ -902,7 +1049,7 @@ function Experience() {
       <div className="max-w-5xl mx-auto">
         <FadeIn className="text-center mb-16">
           <SectionLabel>Experience</SectionLabel>
-          <h2 className="text-4xl md:text-5xl font-black mt-4 mb-4">Ventures, Work & Leadership</h2>
+          <h2 className="text-4xl md:text-5xl font-black mt-4 mb-4">Engineering Experience</h2>
         </FadeIn>
 
         {/* Timeline */}
@@ -1142,7 +1289,7 @@ function Contact() {
           <SectionLabel>Contact</SectionLabel>
           <h2 className="text-4xl md:text-5xl font-black mt-4 mb-4">Let's Connect</h2>
           <p className="text-zinc-500 mb-12 leading-relaxed">
-            Seeking a Software Engineering internship in Iowa (Des Moines metro, hybrid, or remote) for 2026–2027.<br />
+            Looking for an entry-level or internship software engineering role (Des Moines metro, hybrid, or remote).<br />
             Also open to collaborations and interesting problems. Let's build something great together.
           </p>
         </FadeIn>
@@ -1183,14 +1330,6 @@ function Contact() {
             >
               <FileText size={16} /> Resume (PDF)
             </a>
-            <a
-              href={DATA.resumeDocx}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-4 border border-[#2e2e2e] hover:border-red-500/50 text-zinc-300 hover:text-red-400 font-semibold text-sm mono rounded-lg transition-all duration-200"
-            >
-              <Terminal size={16} /> Download Word (.docx)
-            </a>
           </div>
         </FadeIn>
       </div>
@@ -1204,7 +1343,7 @@ function Footer() {
     <footer className="py-8 px-6 text-center">
       <p className="mono text-xs text-zinc-700">
         © 2026 Mustafa Hadi &nbsp;·&nbsp; Built with React + Vite + Motion
-        &nbsp;·&nbsp; <span className="text-red-500/60">Open to SWE internships in Iowa</span>
+        &nbsp;·&nbsp; <span className="text-red-500/60">Open to entry-level & internship SWE roles</span>
       </p>
     </footer>
   )
